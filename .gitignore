@@ -6,9 +6,10 @@
 /\[PNG\]*
 # Rahsia
 .env*
-apps-script/Rahsia.js
 .clasp.json
 .clasprc.json
 supabase/.temp/
 supabase/.branches/
 node_modules/
+.claude/
+apps-script/Tetapan.js
