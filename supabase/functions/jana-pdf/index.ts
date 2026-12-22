@@ -1,7 +1,7 @@
 // Menjana PDF daripada rekod tersimpan. Pelayar hanya menghantar {jenis, id}.
 const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info", "Access-Control-Allow-Methods": "POST, OPTIONS" };
 const balas = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...CORS, "Content-Type": "application/json" } });
-const APPS_SCRIPT_URL = "__APPS_SCRIPT_URL__";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwTVv2zvFr-oFKF8IBVx2Y8f0ZMCz9DaGYABJwjlcl1TlL7ElK8e7kxgXwGh9RyqpwstA/exec";
 const URL_ = Deno.env.get("SUPABASE_URL")!;
 const KUNCI = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? Object.values(JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") ?? "{}"))[0] as string;
 
