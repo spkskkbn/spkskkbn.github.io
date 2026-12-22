@@ -15,6 +15,10 @@ footer{background:var(--grad);color:#fff;text-align:center;padding:10px;font-siz
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
 label{font-weight:600;font-size:14px}.medan{display:block}.medan>span{display:block;margin-bottom:5px}
 input,select,textarea{width:100%;font:inherit;color:var(--teks);background:#fff;border:2px solid var(--garis);border-radius:8px;padding:9px 12px;min-height:42px}
+/* Safari iPhone memberi medan tarikh/masa lebar minimum sendiri sehingga terkeluar daripada bingkai. */
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left}
+input::-webkit-date-and-time-value{text-align:left;min-height:1.5em}
+.grid>*,.medan{min-width:0}
 input[type=checkbox],input[type=radio]{width:20px;height:20px;min-height:0;accent-color:var(--hijau);flex:none}
 input[readonly]{background:var(--latar)}:is(input,select,textarea):focus{outline:none;border-color:var(--biru);box-shadow:0 0 0 3px rgba(59,130,246,.2)}
 :is(button,a):focus-visible{outline:3px solid var(--biru);outline-offset:2px}
@@ -36,7 +40,7 @@ td select{min-width:130px;padding:5px;min-height:34px;font-size:12px;border-widt
 fieldset{border:0;padding:0;margin:0 0 12px}legend{font-weight:600;font-size:14px;margin-bottom:6px;padding:0}.pilihan{display:flex;gap:18px;flex-wrap:wrap}.pilihan label{display:flex;gap:6px;align-items:center;font-weight:400;min-height:32px}
 dialog{border:0;border-radius:16px;padding:24px;width:min(560px,calc(100vw - 32px));color:var(--teks);box-shadow:0 20px 60px rgba(0,0,0,.3)}dialog::backdrop{background:rgba(0,0,0,.5)}dialog h3{font-size:19px;color:var(--dakwat);margin-bottom:14px}dialog .medan{margin-bottom:12px}dialog .baris{justify-content:flex-end;margin-top:18px}
 #mesej{position:fixed;top:16px;right:16px;left:16px;margin-left:auto;max-width:400px;z-index:50;pointer-events:none}#mesej div{background:#047857;color:#fff;font-weight:600;padding:14px 18px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.2);margin-bottom:8px;white-space:pre-line}#mesej .ralat{background:var(--merah)}
-@media(max-width:768px){.kepala{padding:10px 14px;gap:10px}.kepala img{width:48px;height:48px}.kepala h1{font-size:17px}.kepala p{font-size:12px}main{padding:16px 12px 88px}
+@media(max-width:768px){input,select,textarea{font-size:16px}.nav a{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:-.1px}.kepala{padding:10px 14px;gap:10px}.kepala img{width:48px;height:48px}.kepala h1{font-size:17px}.kepala p{font-size:12px}main{padding:16px 12px 88px}
 .nav{position:fixed;top:auto;bottom:0;left:0;right:0;border:0;border-top:1px solid var(--garis);justify-content:space-between;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 10px rgba(0,0,0,.08)}.nav a{flex:1;flex-direction:column;gap:2px;font-size:10px;padding:8px 1px;border-bottom:0;border-top:3px solid transparent;min-width:0}.nav a[aria-current]{border-top-color:var(--biru)}footer{padding-bottom:78px}
 .tajuk h2{font-size:22px}.kpi{grid-template-columns:1fr 1fr}.kpi b{font-size:26px}.grid.dua{grid-template-columns:1fr 1fr}.matriks th:first-child,.matriks td:first-child{min-width:130px;font-size:11px}.bar{grid-template-columns:120px 1fr 44px}}
 @media(prefers-reduced-motion:no-preference){.butang{transition:box-shadow .2s}}
