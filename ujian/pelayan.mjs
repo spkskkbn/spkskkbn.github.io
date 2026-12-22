@@ -46,6 +46,8 @@ http.createServer(async (q, s) => {
       }
     }
     if (u.pathname === '/ujian/html') return json([...html]);
+    // Pastikan ujian tempatan tidak sekali-kali menyentuh pangkalan data sebenar.
+    if (u.pathname === '/js/tetapan.js') { s.writeHead(200, { 'content-type': 'text/javascript' }); return s.end("export const SUPABASE_URL='',SUPABASE_KEY='',FOLDER_LAPORAN='https://drive.google.com/';"); }
     const f = path.join(process.cwd(), u.pathname === '/' ? 'index.html' : decodeURIComponent(u.pathname));
     if (!f.startsWith(process.cwd() + path.sep) || !JENIS[path.extname(f)] || !fs.existsSync(f)) { s.writeHead(404); return s.end(); }
     s.writeHead(200, { 'content-type': JENIS[path.extname(f)], 'cache-control': 'no-store' });

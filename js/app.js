@@ -18,6 +18,8 @@ const opt = (v, t, pilih) => `<option value="${esc(v)}"${String(v) === String(pi
 const susun = (a, b) => (SUSUN_TAHUN.indexOf(a) - SUSUN_TAHUN.indexOf(b)) || a.localeCompare(b, 'ms');
 const url = u => /^https:\/\/(drive|docs)\.google\.com\//.test(u ?? '') ? u : '';
 
+const pautanFolder = (k = '') => FOLDER_LAPORAN ? `<a class="butang lembut ${k}" href="${FOLDER_LAPORAN}" target="_blank" rel="noopener">Folder Laporan</a>` : '';
+
 function mesej(t, ralat) { const d = document.createElement('div'); d.textContent = t; if (ralat) d.className = 'ralat'; $('#mesej').append(d); while ($('#mesej').children.length > 2) $('#mesej').firstChild.remove(); setTimeout(() => d.remove(), ralat ? 8000 : 5000); }
 async function muat() { Object.assign(D, await rpc('data_awal')); dimuat = true; }
 /** Jalankan tindakan sambil mengunci butang supaya tidak dihantar dua kali. */
@@ -81,7 +83,7 @@ function dashboard() {
   <div class="petunjuk">${['LK', 'L', 'K', ''].map(s => `<span><span class="sel ${s}">${s || '·'}</span>${teksSt[s]}</span>`).join('')}</div></div>
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))"><div class="kad"><h3>Belum menghantar laporan</h3><label class="medan"><span>Minggu</span><select id="dMinggu">${MINGGU.map(m => opt(m, 'Minggu ' + m, mp)).join('')}</select></label>${belum.length ? `<p style="margin:12px 0 6px"><b>${belum.length}</b> daripada ${units.length} unit</p><ul style="margin:0;padding-left:20px">${belum.map(u => `<li>${esc(u.nama)}</li>`).join('')}</ul>` : '<p class="kosong">Semua unit telah menghantar laporan.</p>'}</div>
   <div class="kad"><h3>Purata kehadiran mengikut unit</h3>${bar.length ? bar.map(b => `<div class="bar" title="${esc(b.u.nama)}: ${b.p}% dalam ${b.n} sesi"><span>${esc(b.u.nama)}</span><i><span style="width:${b.p}%"></span></i><b>${b.p}%</b></div>`).join('') : '<p class="kosong">Belum ada sesi kehadiran.</p>'}</div></div>
-  <div class="kad"><div class="tajuk" style="align-items:center;margin-bottom:8px"><h3>Laporan terkini</h3><a class="butang lembut kecil" href="${FOLDER_LAPORAN}" target="_blank" rel="noopener">Folder Laporan</a></div><div class="jadual">${jadual(['Tarikh', 'Bidang', 'Nama', 'Minggu', 'Aktiviti', 'Disediakan', 'PDF'], L.slice(0, 50).map(l => `<tr><td>${tarikh(l.tarikh)}</td><td>${esc(JENIS[l.jenis])}</td><td class="kuat">${esc(l.nama)}</td><td>${l.minggu ?? '-'}</td><td>${strip(l.aktiviti)}</td><td>${strip(l.disediakan)}</td><td>${statusPdf(l, 'laporan')}</td></tr>`), 'Belum ada laporan bagi tahun ini.')}</div></div>`;
+  <div class="kad"><div class="tajuk" style="align-items:center;margin-bottom:8px"><h3>Laporan terkini</h3>${pautanFolder('kecil')}</div><div class="jadual">${jadual(['Tarikh', 'Bidang', 'Nama', 'Minggu', 'Aktiviti', 'Disediakan', 'PDF'], L.slice(0, 50).map(l => `<tr><td>${tarikh(l.tarikh)}</td><td>${esc(JENIS[l.jenis])}</td><td class="kuat">${esc(l.nama)}</td><td>${l.minggu ?? '-'}</td><td>${strip(l.aktiviti)}</td><td>${strip(l.disediakan)}</td><td>${statusPdf(l, 'laporan')}</td></tr>`), 'Belum ada laporan bagi tahun ini.')}</div></div>`;
   $('#dTahun').onchange = e => { tahunPapar = +e.target.value; mingguPapar = ''; dashboard(); }; $('#dMinggu').onchange = e => { mingguPapar = e.target.value; dashboard(); };
 }
 
@@ -140,7 +142,7 @@ function pasangHantar(f, bina) {
 }
 function laporan() {
   const jana = (l, n, baris, perlu) => `<div class="medan-besar"><div class="labelbaris"><label for="f_${n}">${l}</label><button type="button" class="butang lembut kecil" data-jana="${n}">✨ Jana cadangan</button></div><textarea id="f_${n}" name="${n}" rows="${baris}" maxlength="6000" ${perlu ? 'required' : ''}></textarea></div>`;
-  kandungan.innerHTML = tajuk('Laporan Perjumpaan', 'Laporan disimpan sebagai PDF dalam Google Drive', `<a class="butang lembut" href="${FOLDER_LAPORAN}" target="_blank" rel="noopener">Folder Laporan</a>`) +
+  kandungan.innerHTML = tajuk('Laporan Perjumpaan', 'Laporan disimpan sebagai PDF dalam Google Drive', pautanFolder()) +
   `<div class="subtab">${AKTIF.map(k => `<button data-bidang="${k}" aria-pressed="${k === bidang}">${esc(KAT[k])}</button>`).join('')}</div>
   <form class="kad" id="borangLaporan"><h3>Laporan Aktiviti ${esc(KAT[bidang])}</h3><div class="grid"><label class="medan"><span>Nama ${bidang === 'uniform' ? 'unit' : bidang === 'sukan' ? 'sukan / permainan' : 'kelab / persatuan'}</span><select name="unit" required>${opt('', 'Pilih')}${unitKat(bidang).map(u => opt(u.id, u.nama_laporan)).join('')}</select></label><label class="medan"><span>Minggu perjumpaan</span><select name="minggu" required>${opt('', 'Pilih minggu')}${MINGGU.map(m => opt(m, 'Minggu ' + m)).join('')}</select></label>${medan('Tarikh', 'tarikh', `type="date" required value="${hariIni()}"`)}${medan('Masa', 'masa', 'type="time" required')}${medan('Tempat', 'tempat', 'required maxlength="200"')}</div>
   <p class="malap" style="margin-top:8px;font-size:13px">Minggu mengikut minggu perjumpaan, bukan minggu sesi persekolahan. <span id="autoLP"></span></p>
